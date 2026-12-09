@@ -518,13 +518,15 @@ const raised = raisedSentence();
     display: flex;
     align-items: center;
     gap: 14px;
+    /* Same font size and measure as the fund line, so the rule spans it */
     max-width: 46ch;
+    font-size: 1.2rem;
     margin: 0 0 18px;
     padding-top: 14px;
     border-top: 1px solid var(--black);
   }
   .funder-credit :global(.funder-logo) { flex: none; width: 72px; height: auto; }
-  .funder-text { margin: 0; min-width: 0; font-size: 1rem; line-height: 1.4; }
+  .funder-text { margin: 0; min-width: 0; font-size: 0.8em; line-height: 1.4; }
 
   /* The raised line leads the fund line, so the pair reads as one block */
   .contribute-raised { margin-bottom: 6px; font-weight: 700; }
@@ -553,7 +555,7 @@ const raised = raisedSentence();
     .contribute-main { gap: 16px; padding: 52px clamp(36px, 4vw, 60px) 46px; }
     .contribute-title { font-size: min(clamp(5rem, 8vw, 9rem), 21cqi); }
     .contribute-photo { width: 100%; margin-right: 1vw; }
-    .contribute-note { font-size: 1.35rem; }
+    .contribute-note, .funder-credit { font-size: 1.35rem; }
   }
 
   /* ── SOCIALS ── */
