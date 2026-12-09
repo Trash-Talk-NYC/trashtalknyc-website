@@ -21,6 +21,8 @@ import wallSignup from '../assets/walls/wall-9563.webp';
 import wallStickerPole from '../assets/walls/wall-sticker-pole.webp';
 import { featuredVideo } from '../lib/media';
 import { raisedSentence } from '../lib/contribute';
+// Funder credit (captain's option #2, 2026-12-09): Hinge's One More Hour fund
+import hingeOneMoreHour from '../assets/partners/hinge-one-more-hour-black.png';
 
 const socialTiles = getSocials(['instagram', 'tiktok', 'youtube', 'spotify', 'facebook', 'linkedin']);
 
@@ -148,6 +150,12 @@ const raised = raisedSentence();
       {raised && <p class="contribute-note contribute-raised" data-en={raised.en} data-es={raised.es}>{raised.en}</p>}
       <!-- The team's own words (round 3, 2026-11-08) -->
       <p class="contribute-note" data-en="This fund has allowed us to host over 25 free beautification &amp; cleanup events in New York City, construct over 15 tree guards, and develop content that inspires and empowers urban stewardship." data-es="Este fondo nos ha permitido organizar más de 25 eventos gratuitos de embellecimiento y limpieza en la ciudad de Nueva York, construir más de 15 protectores de árboles y crear contenido que inspira y empodera el cuidado urbano.">This fund has allowed us to host over 25 free beautification &amp; cleanup events in New York City, construct over 15 tree guards, and develop content that inspires and empowers urban stewardship.</p>
+      <!-- Funder credit (captain, 2026-12-09). Each half of the line is its
+           own leaf so the language toggle can swap both. -->
+      <div class="funder-credit">
+        <Image src={hingeOneMoreHour} alt="Hinge One More Hour" class="funder-logo" width={144} widths={[72, 144]} sizes="72px" />
+        <p class="funder-text"><strong data-en="Supported by Hinge's One More Hour fund," data-es="Con el apoyo del fondo One More Hour de Hinge,">Supported by Hinge's One More Hour fund,</strong> <span data-en="which backs groups bringing people together in person." data-es="que respalda a grupos que reúnen a la gente en persona.">which backs groups bringing people together in person.</span></p>
+      </div>
       <GoFundMe />
     </div>
     <figure class="contribute-photo paste f-tape">
@@ -504,6 +512,19 @@ const raised = raisedSentence();
     font-size: 1.2rem;
     line-height: 1.5;
   }
+
+  /* A thin rule sets the credit apart from the team's own fund line */
+  .funder-credit {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 46ch;
+    margin: 0 0 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--black);
+  }
+  .funder-credit :global(.funder-logo) { flex: none; width: 72px; height: auto; }
+  .funder-text { margin: 0; min-width: 0; font-size: 1rem; line-height: 1.4; }
 
   /* The raised line leads the fund line, so the pair reads as one block */
   .contribute-raised { margin-bottom: 6px; font-weight: 700; }
