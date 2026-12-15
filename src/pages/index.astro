@@ -140,7 +140,7 @@ const raised = raisedSentence();
   <div class="wrap">
     <div class="grantee-row">
       <Image src={hingeOneMoreHour} alt="Hinge One More Hour" class="grantee-logo" width={144} widths={[64, 72, 128, 144]} sizes="(min-width: 761px) 72px, 64px" />
-      <h2 class="grantee-title" id="granteeTitle"><span data-en="Trash Talk NYC has been selected as a Hinge" data-es="¡Trash Talk NYC ha sido seleccionado como beneficiario de Hinge">Trash Talk NYC has been selected as a Hinge</span> <a href="https://hinge.co/onemorehour" target="_blank" rel="noopener">One More Hour</a><span data-en=" Grantee!" data-es="!"> Grantee!</span></h2>
+      <h2 class="grantee-title" id="granteeTitle"><span data-en="Trash Talk NYC has been selected as a Hinge" data-es="¡Trash Talk NYC ha sido seleccionado como beneficiario de Hinge">Trash Talk NYC has been selected as a Hinge</span> <a href="https://hinge.co/onemorehour" target="_blank" rel="noopener">One More Hour<svg class="grantee-scrib" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 6 C 20 2, 35 9, 52 5 S 82 3, 98 6 M8 8.5 C 30 6, 60 9.5, 92 7.5"/></svg></a><span data-en=" Grantee!" data-es="!"> Grantee!</span><svg class="grantee-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M12 20 C 4 14, 2 9, 5 6 C 8 3, 11 5, 12 8 C 13 5, 16 3, 19 6 C 22 9, 20 14, 12 20 Z"/></svg></h2>
     </div>
   </div>
 </section>
@@ -350,6 +350,18 @@ const raised = raisedSentence();
 </section>
 
 <script>
+  // Draw the grantee band's marker doodles in once, when the band is mostly on screen.
+  // Skipped under reduced motion, where the doodles simply stay drawn.
+  const grantee = document.querySelector('.grantee');
+  if (grantee && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const doodleIo = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      doodleIo.disconnect();
+      grantee.classList.add('is-drawing');
+    }, { threshold: 0.6 });
+    doodleIo.observe(grantee);
+  }
+
   // Load the Instagram embed script only when the featured posts are
   // about to be seen
   const feeds = document.querySelector('.feeds');
@@ -488,8 +500,25 @@ const raised = raisedSentence();
   .grantee-row { display: flex; align-items: center; gap: 16px; }
   .grantee-row :global(.grantee-logo) { flex: none; width: 64px; height: auto; }
   .grantee-title { margin: 0; min-width: 0; font-size: 1.5rem; line-height: 1.1; }
-  .grantee-title a { color: var(--purple); text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
+  /* The marker doodles (captain's option E): a scribble replaces the link's underline and a
+     heart follows the headline. inline-block + nowrap keep "One More Hour" on one line, so the
+     scribble always spans the whole link and never lands on a wrapped line below. The SVGs sit
+     outside the translated leaves, so the language toggle never wipes them. */
+  .grantee-title a { position: relative; display: inline-block; white-space: nowrap; color: var(--purple); text-decoration: none; }
   .grantee-title a:hover, .grantee-title a:focus-visible { color: var(--black); }
+  .grantee-title a:focus-visible { outline: 3px solid var(--black); outline-offset: 4px; }
+  .grantee-scrib { position: absolute; left: -4%; width: 108%; bottom: -0.3em; height: 0.45em; overflow: visible; pointer-events: none; }
+  .grantee-heart { display: inline-block; width: 1em; height: 1em; vertical-align: -0.1em; margin-left: 0.18em; overflow: visible; }
+  .grantee-scrib path, .grantee-heart path { fill: none; stroke: var(--purple); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .grantee-heart path { stroke: #D8372B; }
+  /* At rest (and with no JS) both doodles are fully drawn; the page script adds .is-drawing once
+     the band scrolls into view, and the backwards fill hides each stroke until its turn. */
+  .grantee.is-drawing .grantee-scrib path { animation: grantee-draw 0.7s 0.15s ease-out both; }
+  .grantee.is-drawing .grantee-heart path { animation: grantee-draw 0.55s 0.85s ease-out both; }
+  @keyframes grantee-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .grantee.is-drawing .grantee-scrib path, .grantee.is-drawing .grantee-heart path { animation: none; }
+  }
   @media (min-width: 761px) {
     .grantee { padding-block: 28px; }
     .grantee-row { justify-content: center; gap: 24px; }
