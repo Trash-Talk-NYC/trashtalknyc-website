@@ -132,14 +132,14 @@ const raised = raisedSentence();
 </section>
 
 <!-- GRANTEE BANNER (captain, 2026-12-15): Hinge asked its One More Hour
-     grantees to show the 1MH logo on their sites. One cream flyer on the
-     page's own dark ground, so no wall photo repeats. The headline is three
+     grantees to show the 1MH logo on their sites. A full-bleed yellow
+     street-sign band (captain's option D), so no wall photo repeats. The headline is three
      pieces: two translated leaves around an untranslated link, because
      setLang swaps leaf textContent and would wipe a link nested in a leaf. -->
 <section class="grantee" aria-labelledby="granteeTitle">
   <div class="wrap">
-    <div class="grantee-card paste f-tape">
-      <Image src={hingeOneMoreHour} alt="Hinge One More Hour" class="grantee-logo" width={240} widths={[120, 240]} sizes="(min-width: 761px) 120px, 96px" />
+    <div class="grantee-row">
+      <Image src={hingeOneMoreHour} alt="Hinge One More Hour" class="grantee-logo" width={144} widths={[64, 72, 128, 144]} sizes="(min-width: 761px) 72px, 64px" />
       <h2 class="grantee-title" id="granteeTitle"><span data-en="Trash Talk NYC has been selected as a Hinge" data-es="¡Trash Talk NYC ha sido seleccionado como beneficiario de Hinge">Trash Talk NYC has been selected as a Hinge</span> <a href="https://hinge.co/onemorehour" target="_blank" rel="noopener">One More Hour</a><span data-en=" Grantee!" data-es="!"> Grantee!</span></h2>
     </div>
   </div>
@@ -476,29 +476,25 @@ const raised = raisedSentence();
   }
 
   /* ── GRANTEE BANNER ── */
-  .grantee { padding-block: 56px 8px; }
-  .grantee-card {
-    --flyer-bg: var(--beige);
-    color: var(--purple);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 28px 20px 24px;
+  /* Full-bleed street-sign band between the hero's torn edge and the
+     Contribute wall (captain's option D, 2026-12-15) */
+  .grantee {
+    margin-top: 12px;
+    background: var(--yellow);
+    color: var(--black);
+    border-block: 4px solid var(--black);
+    padding-block: 20px;
   }
-  .grantee-card :global(.grantee-logo) { flex: none; width: 96px; height: auto; }
-  .grantee-title {
-    margin: 0;
-    font-size: clamp(1.9rem, 7vw, 3.4rem);
-    line-height: 1.05;
-    text-wrap: balance;
-  }
-  .grantee-title a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.12em; }
+  .grantee-row { display: flex; align-items: center; gap: 16px; }
+  .grantee-row :global(.grantee-logo) { flex: none; width: 64px; height: auto; }
+  .grantee-title { margin: 0; min-width: 0; font-size: 1.5rem; line-height: 1.1; }
+  .grantee-title a { color: var(--purple); text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
   .grantee-title a:hover, .grantee-title a:focus-visible { color: var(--black); }
   @media (min-width: 761px) {
-    .grantee { padding-block: 96px 16px; }
-    .grantee-card { flex-direction: row; align-items: center; gap: clamp(28px, 3vw, 48px); padding: 40px clamp(36px, 4vw, 60px); }
-    .grantee-card :global(.grantee-logo) { width: 120px; }
+    .grantee { padding-block: 28px; }
+    .grantee-row { justify-content: center; gap: 24px; }
+    .grantee-row :global(.grantee-logo) { width: 72px; }
+    .grantee-title { font-size: 2rem; }
   }
 
   /* ── CONTRIBUTE ── */
