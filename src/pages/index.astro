@@ -21,6 +21,8 @@ import wallSignup from '../assets/walls/wall-9563.webp';
 import wallStickerPole from '../assets/walls/wall-sticker-pole.webp';
 import { featuredVideo } from '../lib/media';
 import { raisedSentence } from '../lib/contribute';
+// Hinge One More Hour logo for the grantee banner (captain, 2026-12-15)
+import hingeOneMoreHour from '../assets/partners/hinge-one-more-hour-black.png';
 
 const socialTiles = getSocials(['instagram', 'tiktok', 'youtube', 'spotify', 'facebook', 'linkedin']);
 
@@ -125,6 +127,20 @@ const raised = raisedSentence();
     <p class="hero-sub" data-en="Let's clean NYC, together" data-es="Limpiemos NYC, juntos">Let's clean NYC, together</p>
     <div class="hero-btns">
       <a href="/events" class="btn btn-primary btn-lg" data-en="Events" data-es="Eventos">Events</a>
+    </div>
+  </div>
+</section>
+
+<!-- GRANTEE BANNER (captain, 2026-12-15): Hinge asked its One More Hour
+     grantees to show the 1MH logo on their sites. A full-bleed yellow
+     street-sign band (captain's option D), so no wall photo repeats. The headline is three
+     pieces: two translated leaves around an untranslated link, because
+     setLang swaps leaf textContent and would wipe a link nested in a leaf. -->
+<section class="grantee" aria-labelledby="granteeTitle">
+  <div class="wrap">
+    <div class="grantee-row">
+      <Image src={hingeOneMoreHour} alt="Hinge One More Hour" class="grantee-logo" width={144} widths={[64, 72, 128, 144]} sizes="(min-width: 761px) 72px, 64px" />
+      <h2 class="grantee-title" id="granteeTitle"><span data-en="Trash Talk NYC has been selected as a Hinge" data-es="¡Trash Talk NYC ha sido seleccionado como beneficiario de Hinge">Trash Talk NYC has been selected as a Hinge</span> <a href="https://hinge.co/onemorehour" target="_blank" rel="noopener">One More Hour</a><span data-en=" Grantee!" data-es="!"> Grantee!</span></h2>
     </div>
   </div>
 </section>
@@ -457,6 +473,28 @@ const raised = raisedSentence();
     .hero-sub { font-size: clamp(1.1rem, 1.6vw, 1.6rem); }
     /* Sized by .btn-lg (global.css); the deeper shadow is the hero's own */
     .hero-btns .btn { box-shadow: 6px 6px 0 rgba(234, 233, 218, 0.35); }
+  }
+
+  /* ── GRANTEE BANNER ── */
+  /* Full-bleed street-sign band between the hero's torn edge and the
+     Contribute wall (captain's option D, 2026-12-15) */
+  .grantee {
+    margin-top: 12px;
+    background: var(--yellow);
+    color: var(--black);
+    border-block: 4px solid var(--black);
+    padding-block: 20px;
+  }
+  .grantee-row { display: flex; align-items: center; gap: 16px; }
+  .grantee-row :global(.grantee-logo) { flex: none; width: 64px; height: auto; }
+  .grantee-title { margin: 0; min-width: 0; font-size: 1.5rem; line-height: 1.1; }
+  .grantee-title a { color: var(--purple); text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
+  .grantee-title a:hover, .grantee-title a:focus-visible { color: var(--black); }
+  @media (min-width: 761px) {
+    .grantee { padding-block: 28px; }
+    .grantee-row { justify-content: center; gap: 24px; }
+    .grantee-row :global(.grantee-logo) { width: 72px; }
+    .grantee-title { font-size: 2rem; }
   }
 
   /* ── CONTRIBUTE ── */
